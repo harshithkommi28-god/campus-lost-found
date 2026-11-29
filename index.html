@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai University · Lost &amp; Found</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="crest">SU</span><div><b>Sai University</b><small>Lost &amp; Found Desk</small></div></div>
+  <nav>
+    <a href="#browse" data-view="browse">Browse items</a>
+    <a href="#report" data-view="report">Report an item</a>
+    <a href="#admin" data-view="admin">Staff login</a>
+  </nav>
+</header>
+
+<main>
+<!-- BROWSE -->
+<section id="browse" class="view">
+  <div class="hero">
+    <h1>Lost something on campus? Found something that isn’t yours?</h1>
+    <p>Search what has been reported, or add your own report. Items handed to the security office are listed here.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search by name, place or colour" aria-label="Search items">
+    <select id="fType" aria-label="Type"><option value="">Lost &amp; found</option><option value="lost">Lost</option><option value="found">Found</option></select>
+    <select id="fCat" aria-label="Category"><option value="">All categories</option></select>
+  </div>
+  <div id="grid" class="grid"></div>
+</section>
+
+<!-- REPORT -->
+<section id="report" class="view">
+  <h2>Report an item</h2>
+  <form id="reportForm" class="card form">
+    <div class="seg">
+      <label><input type="radio" name="type" value="lost" checked><span>I lost something</span></label>
+      <label><input type="radio" name="type" value="found"><span>I found something</span></label>
+    </div>
+    <label>Item name<input name="title" required maxlength="60" placeholder="e.g. Blue water bottle"></label>
+    <div class="two">
+      <label>Category<select name="category" id="catSel" required></select></label>
+      <label>Date<input type="date" name="date" required></label>
+    </div>
+    <label>Where on campus?<input name="place" required placeholder="e.g. Library, 2nd floor"></label>
+    <label>Description<textarea name="desc" rows="3" required placeholder="Colour, brand, marks, what’s inside…"></textarea></label>
+    <div class="two">
+      <label>Your name<input name="name" required></label>
+      <label>Phone or college email<input name="contact" required></label>
+    </div>
+    <label>Photo (optional)<input type="file" name="photo" accept="image/*"></label>
+    <button class="btn" type="submit">Submit report</button>
+    <p class="msg" id="reportMsg" role="status"></p>
+  </form>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="view">
+  <h2>Staff desk</h2>
+  <form id="loginForm" class="card form narrow">
+    <label>Password<input type="password" id="pw" required></label>
+    <button class="btn" type="submit">Sign in</button>
+    <p class="msg" id="loginMsg" role="status">Demo password: admin123</p>
+  </form>
+  <div id="adminPanel" hidden>
+    <div class="row"><h3>Claim requests</h3><button class="btn ghost" id="logout">Sign out</button></div>
+    <div id="claims"></div>
+    <h3>All items</h3>
+    <div id="allItems"></div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" class="dlgbody" id="dlgBody"></form>
+</dialog>
+
+<footer>Sai University · Web Technology project · Data is saved in your browser (localStorage)</footer>
+<script src="js/app.js"></script>
+</body>
+</html>
